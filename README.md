@@ -8,37 +8,6 @@
 | **2.1** | Планирование: команда, области, итерации, рабочие элементы, спринт и ёмкость (Задачи 1–3) | [`отчёт`](docs/lab2.1-report.md) · [`пошагово`](docs/lab2.1-guide.md) |
 | **2.2** | Канбан-доска, панели мониторинга, процесс (Задачи 4–6) | [`отчёт`](docs/lab2.2-report.md) · [`пошагово`](docs/lab2.2-guide.md) · [`канбан`](docs/lab2.2-kanban.md) · [`панель`](docs/lab2.2-dashboard.md) · [`запросы`](docs/lab2.2-queries.md) · [`процесс`](docs/lab2.2-process.md) |
 
-## Что внутри
-
-| Путь | Назначение |
-| --- | --- |
-| `data/Product.json` | Каталог товаров (как в демо-данных Parts Unlimited) |
-| `data/Category.json` | Категории каталога |
-| `data/Customer.json` | Клиенты |
-| `data/Order*.json`, `data/Cart.json` | Заказы, позиции заказов, корзина |
-| `data/sql/*.sql` | Те же данные в виде DDL/INSERT для SQL Server / SQLite |
-| `data/workitems/` | Тексты рабочих элементов (Epic → Feature → PBI → Task → Bug) |
-| `data/demo-generator/parts-unlimited.json` | Манифест шаблона (аналог Demo Generator) |
-| `data/demo-generator/board-config.json` | Конфигурация доски: колонки, WIP, дорожки, стили, теги, ёмкость, процесс |
-| `data/lab2.2-board-state*.json` | Снимки доски «до» и «после» перемещений (для проверки WIP) |
-| `tools/lab21/` | Автоматизация ЛР 2.1: задачи, поля доски, значения |
-| `tools/lab22/generate_dashboard.js` | Генератор панели мониторинга (SVG + markdown) |
-| `scripts/check_wip.ps1` | Проверка WIP-лимита «Approved QA» и ёмкости спринта |
-| `scripts/provision_github.ps1` | Развёртывание рабочей области в новом репозитории |
-| `src/` | Минимальная модель данных (C#), совпадающая со схемой JSON/SQL |
-
-## Быстрый старт
-
-```powershell
-# 1. Проверить тестовые данные
-node tools/validate_data.js
-
-# 2. Проверить WIP и ёмкость спринта
-./scripts/check_wip.ps1
-
-# 3. Пересобрать панель мониторинга
-node tools/lab22/generate_dashboard.js
-```
 
 ## Рабочая область планирования
 
