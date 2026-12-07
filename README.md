@@ -1,15 +1,4 @@
-# Unlimited Parts — тестовые данные и гибкое планирование (GitHub-версия)
 
-Репозиторий содержит «тестовое окружение» для лабораторных работ по программной инженерии:
-набор данных магазина автозапчастей **Parts Unlimited** (продукты, категории, заказы, корзина)
-и рабочую область гибкого планирования в **GitHub** — Issues, Sub-issues, Labels,
-Milestones (спринты), доска **Projects** и панель мониторинга.
-
-> Исходные методички предполагают Azure DevOps + *Azure DevOps Services Demo Generator*
-> (шаблон `Parts Unlimited`). В этом репозитории Azure заменён на GitHub:
-> `Organization/Project` → репозиторий, `Area Path` → Labels, `Iteration` → Milestones,
-> `Epic/Feature/PBI/Task` → Issue + Sub-issues, `Boards` → Project v2,
-> `Dashboard` → сгенерированная панель, `Process` → конфигурация + поля проекта.
 
 ## Лабораторные работы
 
