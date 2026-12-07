@@ -53,7 +53,3 @@ node tools/lab22/generate_dashboard.js
 | Поля доски | `Board Column`, `Swimlane`, `Activity`, `Remaining Work`, `Story Points`, `PUL Ticket ID` |
 
 Колонки доски: `New → Approved → Committed → Approved QA (WIP = 1) → Done`.
-
-## Лицензия
-
-Учебный материал, данные сгенерированы программно, товарные данные — демонстрационные.
