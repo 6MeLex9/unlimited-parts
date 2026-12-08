@@ -74,7 +74,7 @@ const push = (s) => parts.push(s);
 push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Segoe UI, Arial, sans-serif">`);
 push(`<rect width="${W}" height="${H}" fill="#ffffff"/>`);
 push(`<text x="24" y="34" font-size="22" font-weight="600" fill="#24292f">${esc(PLAN.plan.name)}</text>`);
-push(`<text x="24" y="56" font-size="12" fill="#57606a">Проект ${esc(PLAN.plan.project)} · аналог Azure Delivery Plans · критерий: ${PLAN.fieldCriteria.map((c) => `${c.field} ${c.operator} ${c.value}`).join('; ')}</text>`);
+push(`<text x="24" y="56" font-size="12" fill="#57606a">Проект ${esc(PLAN.plan.project)} · аналог Azure Delivery Plans · критерий: ${esc(PLAN.fieldCriteria.map((c) => `${c.field} ${c.operator} ${c.value}`).join('; '))}</text>`);
 
 // --- шапка: месяцы и недели
 let cursor = new Date(windowStart);

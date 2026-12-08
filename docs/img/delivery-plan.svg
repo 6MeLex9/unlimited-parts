@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="478" viewBox="0 0 1240 478" font-family="Segoe UI, Arial, sans-serif">
 <rect width="1240" height="478" fill="#ffffff"/>
 <text x="24" y="34" font-size="22" font-weight="600" fill="#24292f">Поставка Веб-приложения</text>
-<text x="24" y="56" font-size="12" fill="#57606a">Проект Unlimited Parts · аналог Azure Delivery Plans · критерий: state <> Done</text>
+<text x="24" y="56" font-size="12" fill="#57606a">Проект Unlimited Parts · аналог Azure Delivery Plans · критерий: state &lt;&gt; Done</text>
 <rect x="250" y="70" width="309.78260869565213" height="20" fill="#eaeef2" stroke="#d0d7de"/>
 <text x="256" y="85" font-size="12" font-weight="600" fill="#24292f">Ноя 2026</text>
 <rect x="559.7826086956521" y="70" width="320.1086956521739" height="20" fill="#eaeef2" stroke="#d0d7de"/>
@@ -85,8 +85,8 @@
 <rect x="483.17391304347825" y="180" width="132.56521739130426" height="30" rx="4" fill="#0969da" opacity="0.12" stroke="#0969da"/>
 <text x="489.17391304347825" y="193" font-size="10" fill="#0969da">#7</text>
 <text x="489.17391304347825" y="204" font-size="9.5" fill="#24292f">Оформление заказа</text>
-<line x1="638.9218588843598" y1="90" x2="638.9218588843598" y2="454" stroke="#cf222e" stroke-width="2"/>
-<text x="642.9218588843598" y="88" font-size="11" font-weight="600" fill="#cf222e">Сегодня</text>
+<line x1="638.9988777488426" y1="90" x2="638.9988777488426" y2="454" stroke="#cf222e" stroke-width="2"/>
+<text x="642.9988777488426" y="88" font-size="11" font-weight="600" fill="#cf222e">Сегодня</text>
 <polygon points="595.9239130434783,174 588.9239130434783,186 602.9239130434783,186" fill="#8250df"/>
 <text x="555.9239130434783" y="202" font-size="9" fill="#8250df">Команда в отпуске</text>
 <rect x="24" y="452" width="12" height="10" fill="#0969da" opacity="0.25" stroke="#0969da"/>
