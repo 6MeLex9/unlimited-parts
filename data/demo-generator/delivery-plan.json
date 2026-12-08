@@ -1,0 +1,56 @@
+{
+  "$comment": "ЛР Тема 3: управление календарём и графиками поставок. Аналог Azure Delivery Plans: конфигурация плана поставки, команды, критерии фильтрации, маркеры, итерации.",
+  "plan": {
+    "name": "Поставка Веб-приложения",
+    "project": "Unlimited Parts",
+    "description": "Сводный календарь поставки по всем командам проекта",
+    "monthWindow": 6,
+    "scaleDefault": "week"
+  },
+  "teams": [
+    {
+      "name": "PUL-Web",
+      "areaLabel": "area: PUL-Web",
+      "swimlane": "PUL-Web",
+      "isPrimary": true,
+      "description": "Основная команда веб-приложения",
+      "iterations": ["Sprint 2", "Sprint 3", "Sprint 4"]
+    },
+    {
+      "name": "External integrations",
+      "areaLabel": "area: External integrations",
+      "swimlane": "External integrations",
+      "isPrimary": false,
+      "description": "Внешние интеграции: погода, банковские платежи, данные доставки",
+      "iterations": ["Iteration 50", "Iteration 51"]
+    }
+  ],
+  "workItemLevel": "PBI",
+  "fieldCriteria": [
+    {
+      "field": "state",
+      "operator": "<>",
+      "value": "Done",
+      "description": "Брать элементы, состояние которых не равно «Сделано»"
+    }
+  ],
+  "markers": [
+    {
+      "label": "Команда в отпуске",
+      "color": "purple",
+      "date": "third-friday-after-start",
+      "team": "PUL-Web",
+      "description": "Пятница середины спринта 3"
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "PBI «Отслеживание посылок» в Sprint 2 (PUL-Web)",
+      "to": "PBI «Интеграция с корпоративными данными доставок» в Iteration 51 (External integrations)",
+      "note": "Согласно методичке: сначала внешняя интеграция, затем отслеживание посылок"
+    }
+  ],
+  "expectedOutcome": {
+    "story": "После перетаскивания: интеграция с данными доставок → Iteration 50, интеграция с погодой → Iteration 51, отслеживание посылок → Sprint 4"
+  }
+}
