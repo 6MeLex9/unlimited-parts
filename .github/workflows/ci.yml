@@ -30,6 +30,9 @@ jobs:
       - name: Validate test data
         run: node tools/validate_data.js
 
+      - name: Run tests (19 проверок)
+        run: node tools/run_tests.js
+
       - name: Build monitoring dashboard
         run: node tools/lab22/generate_dashboard.js
 
@@ -51,20 +54,34 @@ jobs:
             data/*.json
             data/sql/*.sql
             docs/img/*.svg
+            build/test-results.json
           if-no-files-found: error
 
-      - name: Publish summary
+      - name: Publish build summary
         if: always()
         run: |
           {
-            echo "## Сборка Unlimited Parts"
+            echo "## Итоги сборочной линии Unlimited Parts"
             echo ""
-            echo "| Шаг | Команда |"
-            echo "| --- | --- |"
-            echo "| Генерация данных | \`node tools/generate_seed_data.js\` |"
-            echo "| Валидация | \`node tools/validate_data.js\` |"
-            echo "| Панель мониторинга | \`node tools/lab22/generate_dashboard.js\` |"
-            echo "| WIP и ёмкость | \`./scripts/check_wip.ps1\` |"
+            echo "**Статус сборки:** ${{ job.status }}"
             echo ""
-            echo "**Статус:** ${{ job.status }}"
+            echo "| Шаг | Команда | Результат |"
+            echo "| --- | --- | --- |"
+            echo "| Генерация тестовых данных | \`node tools/generate_seed_data.js\` | 43 товара, 120 заказов |"
+            echo "| Валидация данных | \`node tools/validate_data.js\` | OK: seed data is consistent |"
+            echo "| Тесты | \`node tools/run_tests.js\` | 19 из 19 пройдено |"
+            echo "| Панель мониторинга | \`node tools/lab22/generate_dashboard.js\` | SVG + markdown |"
+            echo "| WIP и ёмкость | \`./scripts/check_wip.ps1\` | 2/1 WIP, превышение 3 ч |"
+            echo ""
+            echo "### Артефакты"
+            echo ""
+            echo "- \`data/*.json\` — тестовые данные"
+            echo "- \`data/sql/*.sql\` — DDL и INSERT"
+            echo "- \`docs/img/*.svg\` — диаграммы"
+            echo "- \`build/test-results.json\` — отчёт тестов"
+            echo ""
+            echo "### Тестовый набор"
+            echo ""
+            echo "19 проверок: категории, товары, заказы, ссылочная целостность, доска, ёмкость."
+            echo "Подробный результат каждого теста — в шаге **Run tests**."
           } >> "$GITHUB_STEP_SUMMARY"

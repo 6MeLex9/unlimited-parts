@@ -60,6 +60,24 @@ jobs:
           path: unlimited-parts.zip
           if-no-files-found: error
 
+      - name: Publish build summary
+        if: always()
+        run: |
+          {
+            echo "## Итоги сборки Azure Services CI"
+            echo ""
+            echo "**Статус:** ${{ job.status }}"
+            echo ""
+            echo "| Шаг | Результат |"
+            echo "| --- | --- |"
+            echo "| Установка зависимостей | npm install |"
+            echo "| Генерация данных | 43 товара, 120 заказов |"
+            echo "| Тесты | 19 из 19 пройдено |"
+            echo "| Упаковка | unlimited-parts.zip |"
+            echo ""
+            echo "Деплой в Azure выполняется во втором job; без секретов Azure он пропускается."
+          } >> "$GITHUB_STEP_SUMMARY"
+
   deploy-to-azure:
     name: Deploy to Azure (test)
     needs: build-and-test

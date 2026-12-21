@@ -7,7 +7,8 @@
     "data:generate": "node tools/generate_seed_data.js",
     "data:validate": "node tools/validate_data.js",
     "build": "node tools/generate_seed_data.js && node tools/validate_data.js",
-    "test": "node tools/validate_data.js",
+    "test": "node tools/run_tests.js",
+    "validate": "node tools/validate_data.js",
     "dashboard": "node tools/lab22/generate_dashboard.js"
   },
   "engines": {
