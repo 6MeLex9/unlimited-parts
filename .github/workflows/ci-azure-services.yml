@@ -1,0 +1,90 @@
+name: Azure Services CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/**'
+      - 'data/**'
+      - 'scripts/**'
+      - 'src/**'
+      - '.github/workflows/ci-azure-services.yml'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Целевая среда'
+        required: false
+        default: 'test'
+
+env:
+  AZURE_ENVIRONMENT: ${{ github.event.inputs.environment || 'test' }}
+
+jobs:
+  build-and-test:
+    name: Build, test and package
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+
+      - name: Generate test data
+        run: npm run data:generate
+
+      - name: Run tests
+        run: npm test
+
+      - name: Package application artifact
+        run: |
+          mkdir -p build
+          cp -r data build/data
+          cp -r src build/src
+          cp README.md build/README.md
+          cd build && zip -r ../unlimited-parts.zip . && cd ..
+          ls -la unlimited-parts.zip
+
+      - name: Upload artifact for deployment
+        uses: actions/upload-artifact@v4
+        with:
+          name: unlimited-parts-drop
+          path: unlimited-parts.zip
+          if-no-files-found: error
+
+  deploy-to-azure:
+    name: Deploy to Azure (test)
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    environment: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: unlimited-parts-drop
+
+      - name: Azure login
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Deploy web app
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ secrets.AZURE_WEBAPP_NAME }}
+          package: unlimited-parts.zip
+
+      - name: Smoke test
+        run: |
+          curl -sS -o /dev/null -w "%{http_code}\n" "https://${{ secrets.AZURE_WEBAPP_NAME }}.azurewebsites.net"
