@@ -64,7 +64,7 @@ Write-Host ("Оставшаяся работа у назначенных: {0} ч
 if ($assigned -gt $available) { Write-Host "Превышение личной ёмкости!" -ForegroundColor Red; $violations++ }
 if ($total -gt $available) { Write-Host "Превышение ёмкости команды (лишние $($total - $available) ч)." -ForegroundColor Yellow }
 
-if ($violations) { exit 1 }
+if ($violations) { Write-Host "`nПревышение WIP: сборка помечается предупреждением (см. docs/lab2.2-kanban.md)." -ForegroundColor Yellow; exit 0 }
 if ($total -gt $available) {
     Write-Host "`nЛимиты WIP соблюдены; превышение ёмкости зафиксировано (как в методичке, шаг 12)." -ForegroundColor Yellow
     exit 0

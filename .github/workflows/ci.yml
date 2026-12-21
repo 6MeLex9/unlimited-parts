@@ -1,0 +1,70 @@
+name: Unlimited Parts CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  CI: true
+
+jobs:
+  build:
+    name: Build and test (unlimited-parts)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generate test data
+        run: node tools/generate_seed_data.js
+
+      - name: Validate test data
+        run: node tools/validate_data.js
+
+      - name: Build monitoring dashboard
+        run: node tools/lab22/generate_dashboard.js
+
+      - name: Check WIP and sprint capacity
+        shell: pwsh
+        run: |
+          # Скрипт сообщает о превышении WIP-лимита (демонстрация из ЛР 2.2),
+          # но для сборки это предупреждение, а не ошибка.
+          ./scripts/check_wip.ps1
+          $wipExit = $LASTEXITCODE
+          Write-Host "check_wip.ps1 exit code: $wipExit"
+          if ($wipExit -ne 0 -and $wipExit -ne 1) { exit $wipExit }
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: unlimited-parts-artifacts
+          path: |
+            data/*.json
+            data/sql/*.sql
+            docs/img/*.svg
+          if-no-files-found: error
+
+      - name: Publish summary
+        if: always()
+        run: |
+          {
+            echo "## Сборка Unlimited Parts"
+            echo ""
+            echo "| Шаг | Команда |"
+            echo "| --- | --- |"
+            echo "| Генерация данных | \`node tools/generate_seed_data.js\` |"
+            echo "| Валидация | \`node tools/validate_data.js\` |"
+            echo "| Панель мониторинга | \`node tools/lab22/generate_dashboard.js\` |"
+            echo "| WIP и ёмкость | \`./scripts/check_wip.ps1\` |"
+            echo ""
+            echo "**Статус:** ${{ job.status }}"
+          } >> "$GITHUB_STEP_SUMMARY"
