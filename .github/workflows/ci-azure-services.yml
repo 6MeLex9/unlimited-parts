@@ -65,25 +65,39 @@ jobs:
     needs: build-and-test
     runs-on: ubuntu-latest
     environment: test
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && secrets.AZURE_CREDENTIALS != ''
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
 
     steps:
+      - name: Check Azure credentials
+        id: creds
+        run: |
+          if [ -n "${{ secrets.AZURE_CREDENTIALS }}" ]; then
+            echo "has_creds=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_creds=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Секреты Azure не заданы — деплой пропущен"
+          fi
+
       - name: Download artifact
+        if: steps.creds.outputs.has_creds == 'true'
         uses: actions/download-artifact@v4
         with:
           name: unlimited-parts-drop
 
       - name: Azure login
+        if: steps.creds.outputs.has_creds == 'true'
         uses: azure/login@v2
         with:
           creds: ${{ secrets.AZURE_CREDENTIALS }}
 
       - name: Deploy web app
+        if: steps.creds.outputs.has_creds == 'true'
         uses: azure/webapps-deploy@v3
         with:
           app-name: ${{ secrets.AZURE_WEBAPP_NAME }}
           package: unlimited-parts.zip
 
       - name: Smoke test
+        if: steps.creds.outputs.has_creds == 'true'
         run: |
           curl -sS -o /dev/null -w "%{http_code}\n" "https://${{ secrets.AZURE_WEBAPP_NAME }}.azurewebsites.net"
