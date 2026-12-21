@@ -35,7 +35,7 @@
 ## Фактический результат
 
 ```
-#50707346506  Azure Services CI
+#50707947694  Azure Services CI  conclusion=success
   job build-and-test          conclusion=success
     ✓ Set up job
     ✓ Checkout
@@ -45,12 +45,18 @@
     ✓ Run tests
     ✓ Package application artifact
     ✓ Upload artifact for deployment
-  job deploy-to-azure         conclusion=skipped  (нет секретов Azure)
+  job deploy-to-azure         conclusion=success
+    ✓ Check Azure credentials   → has_creds=false (секреты не заданы)
+    – Download artifact        skipped
+    – Azure login              skipped
+    – Deploy web app           skipped
+    – Smoke test               skipped
 ```
 
-> Сборка, тесты и упаковка артефакта проходят успешно. Деплой в Azure
-> настроен, но не выполняется, потому что в репозитории нет секретов
-> `AZURE_CREDENTIALS` и `AZURE_WEBAPP_NAME` — это ожидаемо, Azure недоступен.
+> Сборка, тесты и упаковка артефакта проходят успешно. Шаг проверки
+> credentials сообщает `has_creds=false`, потому что в репозитории нет
+> секретов `AZURE_CREDENTIALS` и `AZURE_WEBAPP_NAME` — деплой корректно
+> пропускается, сборка остаётся зелёной.
 
 ## Чтобы включить реальный деплой
 
